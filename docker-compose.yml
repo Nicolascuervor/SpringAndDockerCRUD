@@ -1,0 +1,27 @@
+version: '3'
+services:
+  # SERVICIO DE BASE DE DATOS
+  mysql:
+    image: mysql:8.0
+    container_name: mysql_estudiantes
+    environment:
+      MYSQL_ROOT_PASSWORD: 371211
+      MYSQL_DATABASE: CRUDEstudiantes
+      MYSQL_USER: CuervoAdmin
+      MYSQL_PASSWORD: 371211
+    ports:
+      - "3366:3306"
+
+  # SERVICIO DE APLICACIÓN
+  app-api:
+    image: crud-estudiantes
+    container_name: crud_api_container
+    restart: on-failure
+    depends_on:
+      - mysql
+    ports:
+      - "8090:8090"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/CRUDEstudiantes?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      - SPRING_DATASOURCE_USERNAME=CuervoAdmin
+      - SPRING_DATASOURCE_PASSWORD=371211
